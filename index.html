@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="This website was practice for visualizing data in javascript for the Coding and Data Skills for Communicators course and is for educational purposes only. Large languages models assissted in the formatting some code in accordance with individiual project requirements and professor advising. The content is only relevant up to August 2025 due to government budget cuts affecting federal census data collection. Created in Fall 2025."/>
+    <meta name="author" content="Harley D." />   
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!--FONTS-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Oswald:wght@200..700&family=Ramabhadra&family=Sarala:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <title>Charting Project</title>
+  <style>
+    body {
+      font-family: "Serala", sans-serif;
+      font-size: large;
+    }
+
+    .question-block {
+      margin-bottom: 2rem;
+    }
+
+    h2,
+    h3 {
+      font-family: "DM Sans", Verdana, Tahoma, sans-serif;
+    }
+
+    h3 {
+      color: rgb(152, 102, 160);
+      font-weight: 600;
+    }
+
+    .display-4 {
+      font-family: "Oswald", Verdana, Tahoma, sans-serif;
+
+    }
+
+    h6 {
+      font-size: .5rem !important;
+    }
+
+    .text-muted {
+      --bs-text-opacity: 1;
+      color: rgb(174, 163, 174) !important;
+    }
+
+    a {
+      color: #d7b079;
+    }
+
+    a:visited {
+      color: rgb(164, 118, 179);
+    }
+
+    a:hover {
+      color: #be9781;
+    }
+
+    table {
+      /* width: 80%; */
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    td {
+      color: rgb(142, 115, 142) !important;
+    }
+
+    .chart {
+
+      height: 500px;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body style="background-color: #ffffff;">
+  <!-- START HEADER -->
+  <div id="home" class="container-fluid p-5" style="background-color: rgb(108, 86, 108);">
+    <!--rgb(122, 74, 122)-->
+    <div class="container" style="color:#ffffff">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="display-4 fw-bold">Un(der)employment Amongst Recent Graduates in 2025</h1>
+          <p class="fs-5 text-muted">Visualization and analysis of data from the U.S. Census Bureau and U.S. Bureau of
+            Labor Statistics </p>
+        </div>
+        <!--
+                <div class="col-md-5">
+                    <img src="grad1.png"  alt="A silhouette profile representing a recent graduate and an employed person." style = "width: 85%;">
+                </div>-->
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SECTION -->
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="py-2">
+          <h3> The Employment Problem</h3>
+        </div>
+        <p>If you are finishing college or a recent graduate, you may have seen much of the online conversation
+          surrounding post-graduation job opportunities. As some people have shared on social media platforms such as
+          TikTok and X, entry-level positions in varying careers can be hard to come by, even with prior professional or
+          educational experience. My work on this page aims to tackle the issue by analyzing recent data surrounding
+          graduate numbers and job opportunities based on specific industries and fields of study. </p>
+
+        <p> To start, I looked at employment for graduates, using data from January 1990 to June 2025. The Federal
+          Reserve Bank of New York published their research, “The Labor Market for Recent College Graduates”, in August
+          of this year using data sourced from the U.S. Census Bureau and Bureau of Labor Statistics. Their website
+          features rates of unemployment, underemployment, outcomes by major, and wages by education level.</p>
+
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8 py-3 ">
+          <h3 class="py-3">View Overall Outcomes By Major</h3>
+          <p>Interested in seeing the data by major? Use the drop down menu to choose which category interests you to
+            see what the unemployment rate, underemployment rate, early career median wage, and mid-career median wage
+            is for each related major included in the dataset.</p>
+
+          <form id="form4">
+
+            <select id="majordropdown" class="mt-2 p-1">
+              <option value="0">Choose Major Category</option>
+              <option value="artshumanities">Arts and Humanities</option>
+              <option value="buscomms">Business and Communications</option>
+              <option value="education">Education</option>
+              <option value="healthmedicine">Health and Medicine</option>
+              <option value="socialsciences">Social Sciences</option>
+              <option value="stem">STEM</option>
+              <option value="other">Other</option>
+            </select>
+
+          </form>
+        </div>
+        <div class="col-md-9 py-3 ">
+          <div class="table-responsive pt-3 m-1">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col">Major</th>
+                  <th scope="col">Unemployment Rate</th>
+                  <th scope="col">Underemployment Rate</th>
+                  <th scope="col">Early Career Median Wage</th>
+                  <th scope="col">Mid-Career Median Wage</th>
+                </tr>
+              </thead>
+              <tbody id="answer">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-8">
+        <!--<h3 class="mb-3">Unemployment</h3>-->
+        <h3 class="pt-3">Visualizing Trends in Unemployment Rate </h3>
+        
+      </div>
+
+      <div class="col-md-10">
+        <div id="line_chart" class="chart"></div>
+      </div>
+
+
+      <div class="col-md-8">
+        <p>By graphing the history of unemployment in the U.S. across years and groups, we can see that the most recent
+          unemployment spike was in 2020, during the covid-19 pandemic. During this period, all workers in the U.S.
+          suffered from an increased rate of unemployment. Though all groups' unemployment rate returned to normal by
+          2022, the end of the graph shows the rate slowly rising again. The highest rate as of August 2025 is young
+          workers, but right behind them is recent college graduates (both groups cover ages 22-27), at an unemployment
+          rate of 5.3. The steeper incline for young workers and recent graduates also suggests unemployment is
+          increasing at a higher rate.</p>
+        <div class="pt-3">
+          <h3> Year-to-Year Percent Change in Unemployment Rate</h3>
+          <p class="text-muted">Use the drop down menu to view the year-to-year percent change in unemployment across
+            working groups from 2020 to 2025. </p>
+          <form id="form1" name="form1" onchange="drawChart2()">
+            <select id="thedropdown" class="mt-2 p-1">
+              <option value="compgroups">Compare All Groups</option>
+              <option value="All Workers">All Workers</option>
+              <option value="Young Workers">Young Workers</option>
+              <option value="Recent Graduates">Recent Graduates</option>
+              <option value="College Graduates">All Graduates</option>
+            </select>
+
+          </form>
+        </div>
+
+      </div>
+      <div class="col-md-10">
+
+        <!--stacked bar chart here-->
+        <div id="div_chart" class="chart"></div>
+      </div>
+
+      <div class="col-md-8 pt-1">
+
+        <h3>A Closer Look at The Numbers</h3>
+        <p>Focusing just on the recent changes in unemployment since the spike in 2020, this chart displays the percent
+          change in unemployment for each group from year-to-year. When comparing the percent change in all four groups,
+          we can see that the unemployment rate began to increase for graduates between 2023 and 2024, before increasing
+          amongst all groups in 2023 and 2024. However, the purple bar representing the percent change for recent
+          graduates between 2024 and 2025 shows that the unemployment rate increased even more than young workers or
+          college graduates as a whole.</p>
+
+        <p> Nonetheless, the unemployment rate is still relatively low, so recent college graduates are still getting
+          jobs. The question remains: does the quality of recent graduates' employment meet the outcomes promised to
+          those who take the time and money to pursue higher education? This question can be addressed by looking at
+          underemployment numbers. The New York Federal Reserve Bank defines underemployment as “a job that typically
+          does not require a college degree”. Though recent grads may be employed, it may be a low-skill job out of
+          their field. By looking at the underemployment numbers, we can get an idea of how many people are benefitting
+          from their degree recently compared to in the past few years. </p>
+        <div class="pt-3">
+          <h3>Graduate Underemployment Rate Trends</h3>
+          <p class="text-muted">Use the drop down menu to visualize the history of underemployment for recent college graduates and graduates as a whole from January 1990 to August 2025</p>
+          <form id="form2" onchange="drawChart3()">
+
+            <select id="thedropdown2" class="mt-2 p-1">
+              <option value="recgrad">Recent Graduates</option>
+              <option value="colgrad">College Graduates</option>
+            </select>
+
+          </form>
+        </div>
+      </div>
+      
+      <div class="col-md-10">
+        <!--stacked bar chart here-->
+        <div id="bar_chart" class="chart"></div>
+      </div>
+
+      <div class="col-md-8">
+        
+        <p>Comparing the ranges overall shows that all graduates have lower underemployment levels than recent
+          graduates. This suggests that fresh graduates may initially struggle to get jobs that properly make use of
+          their skillset, but will eventually achieve a proper career. While this may be the case there is a noticeable
+          uptick for both groups in 2024 and 2025. Recent graduates' underemployment rate shows an increase over the
+          past two years while college graduates show a sharper rise since last year. Though small and recent, this is
+          the first rise in underemployment rates for college graduates since the pandemic and the first for recent
+          graduates since 2011 and 2013. </p>
+        <div class="py-2">
+          <h3>Conclusion</h3>
+        </div>
+        <p>
+
+          Since the economic dip in 2020, financial tensions have slowly been rising as users across social platforms
+          share their own experiences with buying necessities, covering debt, and getting a well-paying job. Though it
+          is easy to blow personal experiences into larger issues through algorithmically-curated online echo chambers,
+          visualizing the job market with data throughout the decade offers a fuller picture. Comparing all workers,
+          including young workers, recent college graduates, and college graduates as a whole shows a steady increase in
+          the unemployment rate since 2020. This trend is deepened by looking at the percent change in unemployment
+          rates between these groups on a year-to-year basis up until 2025. This visualization then shows that young
+          workers and recent college graduates, both ranging from ages 22 to 27, are experiencing an increased
+          unemployment rate from 2024 to 2025 that is greater than all workers or all college graduates. Lastly, the
+          underemployment rate is also a factor, as graduates show a slight increase in around 2023 and 2024. While the
+          growth is not as severe as previous periods, such as the 2008 financial crisis or covid-19 lockdown, the trend
+          is noticeable nonetheless. With more time and research, it is possible to see unemployment and underemployment
+          rates increase further for young, recently graduated workers.
+        </p>
+      </div>
+
+      <div class="col-md-8 pt-2">
+        <h6 class="fs-5 text-muted">Download the data: <a
+            href="https://www.newyorkfed.org/research/college-labor-market#--:overview" target="_blank"> Federal Reserve
+            Bank of New York, The Labor Market for Recent College Graduates </a></h6>
+
+      </div>
+    </div>
+  </div>
+
+  <!--FOOTER WITH DISCLAIMER-->
+  <footer id="footer" class="container-fluid p-4 pb-2" style="background-color: rgb(108, 86, 108);">
+    <div class="container">
+      <div class="row">
+        <p class="fs-6 small text-muted text-center" style="opacity: 0.5;">This website is for educational purposes
+          only. Data presented is a snapshot and will not be actively updated.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script type="text/javascript">
+    google.charts.load("current", { packages: ["corechart"] });
+    google.charts.setOnLoadCallback(drawChart2);
+    google.charts.setOnLoadCallback(drawChart3);
+
+
+    
+    // waits for Google Charts to be ready before calling async function
+    google.charts.setOnLoadCallback(initChart);
+
+    
+    function initChart() {
+      drawChart1(); 
+    }
+
+    async function drawChart1() {
+
+      // try/catch block for error handling
+      try {
+        // fetch external JSON file
+        const response = await fetch('multilinedata.json');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const jsonData = await response.json();
+
+        // transform your JSON into the google charts array
+
+        // header row created from the keys of the first object
+        
+        const headerRow = Object.keys(jsonData[0]).map(key => {
+          return key.split(' ').map(s => s.charAt(0).toUpperCase() + s.substring(1)).join(' ');
+        });
+
+        // mapping over JSON data for data rows
+        // Object.values(item) turns {year: 1990, ...} into [1990, ...]
+        const dataRows = jsonData.map(item => {
+          let values = Object.values(item);
+          // converts the first item (the year) to a string
+          values[0] = values[0].toString();
+          return values;
+        });
+
+        //combine the header and data rows
+        const dataArray = [
+          headerRow,
+          ...dataRows
+        ];
+
+        // pass dataArray to arrayToDataTable
+        var data = google.visualization.arrayToDataTable(dataArray);
+
+        var options = {
+          title: 'Unemployment Rate by Worker Group (1990-2025)',
+          legend: { position: 'bottom' }
+
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById('line_chart'));
+        chart.draw(data, options);
+
+      } catch (error) {
+        console.error("Could not draw chart: ", error);
+        document.getElementById('line_chart').innerText = "Error loading chart data.";
+      }
+    }
+
+    //start drawchart2
+    function drawChart2() {
+
+
+      //DATASET HERE
+      //replace later potentionally with separate json
+      const info = [
+        { "yeartoyear": "2020-21", "workertype": "Young Workers", "percentchange": -0.400593795 },
+        { "yeartoyear": "2020-21", "workertype": "All Workers", "percentchange": -0.383041464 },
+        { "yeartoyear": "2020-21", "workertype": "Recent Graduates", "percentchange": -0.370697921 },
+        { "yeartoyear": "2020-21", "workertype": "College Graduates", "percentchange": -0.430923016 },
+        { "yeartoyear": "2021-22", "workertype": "Young Workers", "percentchange": -0.3207382 },
+        { "yeartoyear": "2021-22", "workertype": "All Workers", "percentchange": -0.536051026 },
+        { "yeartoyear": "2021-22", "workertype": "Recent Graduates", "percentchange": -0.421489453 },
+        { "yeartoyear": "2021-22", "workertype": "College Graduates", "percentchange": -0.589942279 },
+        { "yeartoyear": "2022-23", "workertype": "Young Workers", "percentchange": -0.071477213 },
+        { "yeartoyear": "2022-23", "workertype": "All Workers", "percentchange": -0.013585684 },
+        { "yeartoyear": "2022-23", "workertype": "Recent Graduates", "percentchange": 0.06408377 },
+        { "yeartoyear": "2022-23", "workertype": "College Graduates", "percentchange": 0.041094852 },
+        { "yeartoyear": "2023-24", "workertype": "Young Workers", "percentchange": 0.020600005 },
+        { "yeartoyear": "2023-24", "workertype": "All Workers", "percentchange": 0.077328723 },
+        { "yeartoyear": "2023-24", "workertype": "Recent Graduates", "percentchange": 0.085201247 },
+        { "yeartoyear": "2023-24", "workertype": "College Graduates", "percentchange": 0.095838761 },
+        { "yeartoyear": "2024-25", "workertype": "Young Workers", "percentchange": 0.066270298 },
+        { "yeartoyear": "2024-25", "workertype": "All Workers", "percentchange": 0.0362023 },
+        { "yeartoyear": "2024-25", "workertype": "Recent Graduates", "percentchange": 0.095082742 },
+        { "yeartoyear": "2024-25", "workertype": "College Graduates", "percentchange": 0.089052645 }
+      ];
+
+
+      //which group user wants to view
+      const selection = document.getElementById("thedropdown").value;
+      let dataArray;
+      let options = {};
+
+
+      if (selection == "compgroups") {
+        dataArray = [['Group', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25'],
+        ['Young Workers', -0.400593795, -0.3207382, -0.071477213, 0.020600005, 0.066270298],
+        ['All Workers', -0.383041464, -0.536051026, -0.013585684, 0.077328723, 0.0362023],
+        ['Recent Graduates', -0.370697921, -0.421489453, 0.06408377, 0.085201247, 0.095082742],
+        ['College Graduates', -0.430923016, -0.589942279, 0.041094852, 0.095838761, 0.089052645]];
+
+        options.title = 'Unemployment Change: All Groups Compared';
+
+      } else {
+
+        //in this section I used gemini to help me figure out how to make my stacked bar chart "wide" instead of "tall" so that the colors of the bars correspond to the year, similar to my default stacked bar chart
+
+        const filteredData = info.filter(item => item.workertype === selection);
+
+        // "wide" header row
+        const headerRow = ['Group', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25'];
+
+        // extract numbers from filtered data
+        const values = filteredData.map(item => item.percentchange);
+
+        // single data row--adds group's name to the list of values
+        const dataRow = [selection, ...values];
+        dataArray = [
+          headerRow,
+          dataRow
+        ];
+
+       
+        options.title = `Unemployment Change: ${selection}`;
+      } //end else
+
+
+      var data = google.visualization.arrayToDataTable(dataArray);
+
+      var chart = new google.visualization.BarChart(document.getElementById('div_chart'));
+      chart.draw(data, options);
+    }
+    //end drawChart2
+
+    //begin drawChart3
+    function drawChart3() {
+
+      //source data
+      const underemp1 = [
+        { "year": "r1990", "underRG": 44.07791667, "underCG": 34.027 },
+        { "year": "r1991", "underRG": 44.4595, "underCG": 33.7195 },
+        { "year": "r1992", "underRG": 47.46008333, "underCG": 34.54175 },
+        { "year": "r1993", "underRG": 46.5255, "underCG": 34.26766667 },
+        { "year": "r1994", "underRG": 46.46041667, "underCG": 33.98333333 },
+        { "year": "r1995", "underRG": 44.36366667, "underCG": 32.7325 },
+        { "year": "r1996", "underRG": 43.15358333, "underCG": 32.91241667 },
+        { "year": "r1997", "underRG": 41.55591667, "underCG": 32.47825 },
+        { "year": "r1998", "underRG": 40.58658333, "underCG": 32.4595 },
+        { "year": "r1999", "underRG": 39.47008333, "underCG": 31.86483333 },
+        { "year": "r2000", "underRG": 38.281, "underCG": 31.67241667 },
+        { "year": "r2001", "underRG": 37.83308333, "underCG": 31.78808333 },
+        { "year": "r2002", "underRG": 38.48225, "underCG": 32.35758333 },
+        { "year": "r2003", "underRG": 41.38983333, "underCG": 33.48475 },
+        { "year": "r2004", "underRG": 44.36933333, "underCG": 34.109 },
+        { "year": "r2005", "underRG": 43.13891667, "underCG": 34.31425 },
+        { "year": "r2006", "underRG": 43.15625, "underCG": 34.43391667 },
+        { "year": "r2007", "underRG": 42.042, "underCG": 34.01791667 },
+        { "year": "r2008", "underRG": 42.58966667, "underCG": 33.7655 },
+        { "year": "r2009", "underRG": 44.16533333, "underCG": 33.94366667 },
+        { "year": "r2010", "underRG": 45.39241667, "underCG": 34.64683333 },
+        { "year": "r2011", "underRG": 43.94433333, "underCG": 34.34308333 },
+        { "year": "r2012", "underRG": 45.70008333, "underCG": 34.60908333 },
+        { "year": "r2013", "underRG": 46.46033333, "underCG": 34.76475 },
+        { "year": "r2014", "underRG": 45.07816667, "underCG": 34.70591667 },
+        { "year": "r2015", "underRG": 44.92891667, "underCG": 34.67008333 },
+        { "year": "r2016", "underRG": 44.01091667, "underCG": 34.42333333 },
+        { "year": "r2017", "underRG": 43.65833333, "underCG": 34.5365 },
+        { "year": "r2018", "underRG": 41.58483333, "underCG": 34.14241667 },
+        { "year": "r2019", "underRG": 41.51191667, "underCG": 34.03541667 },
+        { "year": "r2020", "underRG": 40.97141667, "underCG": 33.10533333 },
+        { "year": "r2021", "underRG": 40.86758333, "underCG": 33.48491667 },
+        { "year": "r2022", "underRG": 40.314, "underCG": 33.47008333 },
+        { "year": "r2023", "underRG": 39.71275, "underCG": 33.05925 },
+        { "year": "r2024", "underRG": 40.30966667, "underCG": 32.92066667 },
+        { "year": "r2025", "underRG": 40.776, "underCG": 33.4465 }
+      ];
+
+     
+      const selection = document.getElementById("thedropdown2").value;
+
+      
+      const dataKey = (selection === "recgrad") ? "underRG" : "underCG";
+
+      // transform underemp1 data into array
+      const dataRows = underemp1.map(item => {
+        const year = item.year.substring(1);
+        const value = item[dataKey];
+
+
+        return [year, value];
+      });
+
+      const dataArray = [
+        ['Year', 'Underemployment Rate'], 
+        ...dataRows                    
+      ];
+
+      var data = google.visualization.arrayToDataTable(dataArray);
+
+      var options = {
+        title: 'Underemployment Rate Amongst Recent And Former Students',
+        legend: { position: 'bottom' }
+      };
+
+      var chart = new google.visualization.LineChart(document.getElementById('bar_chart'));
+      chart.draw(data, options);
+    }//end drawChart3
+
+    //begin stupid stupid dataset here
+    //coded in html due to issues
+    var majorsearch = [
+      {
+        "major": "Accounting",
+        "category": "buscomms",
+        "unemp": 1.882,
+        "undemp": 17.948,
+        "earlywage": 60000,
+        "midwage": 88000
+      },
+      {
+        "major": "Advertising and Public Relations",
+        "category": "buscomms",
+        "unemp": 3.543,
+        "undemp": 34.073,
+        "earlywage": 56000,
+        "midwage": 89000
+      },
+      {
+        "major": "Aerospace Engineering",
+        "category": "stem",
+        "unemp": 1.397,
+        "undemp": 18.846,
+        "earlywage": 76000,
+        "midwage": 125000
+      },
+      {
+        "major": "Agriculture",
+        "category": "stem",
+        "unemp": 1.249,
+        "undemp": 42.386,
+        "earlywage": 50000,
+        "midwage": 75000
+      },
+      {
+        "major": "Animal and Plant Sciences",
+        "category": "stem",
+        "unemp": 1.026,
+        "undemp": 53.17,
+        "earlywage": 43000,
+        "midwage": 70000
+      },
+      {
+        "major": "Anthropology",
+        "category": "socialsciences",
+        "unemp": 9.42,
+        "undemp": 55.924,
+        "earlywage": 42000,
+        "midwage": 70000
+      },
+      {
+        "major": "Architecture",
+        "category": "artshumanities",
+        "unemp": 4.284,
+        "undemp": 30.753,
+        "earlywage": 52000,
+        "midwage": 80000
+      },
+      {
+        "major": "Art History",
+        "category": "artshumanities",
+        "unemp": 3.047,
+        "undemp": 46.857,
+        "earlywage": 45000,
+        "midwage": 71000
+      },
+      {
+        "major": "Biochemistry",
+        "category": "stem",
+        "unemp": 3.282,
+        "undemp": 44.379,
+        "earlywage": 52000,
+        "midwage": 89000
+      },
+      {
+        "major": "Biology",
+        "category": "stem",
+        "unemp": 3.04,
+        "undemp": 45.609,
+        "earlywage": 47000,
+        "midwage": 80000
+      },
+      {
+        "major": "Business Analytics",
+        "category": "buscomms",
+        "unemp": 2.392,
+        "undemp": 27.162,
+        "earlywage": 70000,
+        "midwage": 100000
+      },
+      {
+        "major": "Business Management",
+        "category": "buscomms",
+        "unemp": 4.003,
+        "undemp": 51.299,
+        "earlywage": 55000,
+        "midwage": 80000
+      },
+      {
+        "major": "Chemical Engineering",
+        "category": "stem",
+        "unemp": 2.024,
+        "undemp": 16.461,
+        "earlywage": 80000,
+        "midwage": 120000
+      },
+      {
+        "major": "Chemistry",
+        "category": "stem",
+        "unemp": 6.093,
+        "undemp": 40.61,
+        "earlywage": 55000,
+        "midwage": 90000
+      },
+      {
+        "major": "Civil Engineering",
+        "category": "stem",
+        "unemp": 1.048,
+        "undemp": 20.15,
+        "earlywage": 71000,
+        "midwage": 100000
+      },
+      {
+        "major": "Commercial Art & Graphic Design",
+        "category": "artshumanities",
+        "unemp": 7.243,
+        "undemp": 34.665,
+        "earlywage": 48000,
+        "midwage": 75000
+      },
+      {
+        "major": "Communications",
+        "category": "buscomms",
+        "unemp": 4.497,
+        "undemp": 52.287,
+        "earlywage": 52000,
+        "midwage": 85000
+      },
+      {
+        "major": "Computer Engineering",
+        "category": "stem",
+        "unemp": 7.538,
+        "undemp": 17.027,
+        "earlywage": 80000,
+        "midwage": 122000
+      },
+      {
+        "major": "Computer Science",
+        "category": "stem",
+        "unemp": 6.056,
+        "undemp": 16.456,
+        "earlywage": 80000,
+        "midwage": 115000
+      },
+      {
+        "major": "Construction Services",
+        "category": "stem",
+        "unemp": 0.691,
+        "undemp": 21.299,
+        "earlywage": 70000,
+        "midwage": 100000
+      },
+      {
+        "major": "Criminal Justice",
+        "category": "socialsciences",
+        "unemp": 2.917,
+        "undemp": 67.229,
+        "earlywage": 46000,
+        "midwage": 75000
+      },
+      {
+        "major": "Early Childhood Education",
+        "category": "education",
+        "unemp": 1.298,
+        "undemp": 22.054,
+        "earlywage": 42000,
+        "midwage": 49000
+      },
+      {
+        "major": "Earth Sciences",
+        "category": "stem",
+        "unemp": 1.457,
+        "undemp": 40.471,
+        "earlywage": 50000,
+        "midwage": 88000
+      },
+      {
+        "major": "Economics",
+        "category": "buscomms",
+        "unemp": 4.941,
+        "undemp": 31.928,
+        "earlywage": 70000,
+        "midwage": 110000
+      },
+      {
+        "major": "Electrical Engineering",
+        "category": "stem",
+        "unemp": 2.15,
+        "undemp": 19.548,
+        "earlywage": 78000,
+        "midwage": 120000
+      },
+      {
+        "major": "Elementary Education",
+        "category": "education",
+        "unemp": 1.789,
+        "undemp": 16.106,
+        "earlywage": 43300,
+        "midwage": 53000
+      },
+      {
+        "major": "Engineering Technologies",
+        "category": "stem",
+        "unemp": 1.939,
+        "undemp": 40.071,
+        "earlywage": 60000,
+        "midwage": 100000
+      },
+      {
+        "major": "English Language",
+        "category": "artshumanities",
+        "unemp": 4.943,
+        "undemp": 48.581,
+        "earlywage": 45000,
+        "midwage": 70000
+      },
+      {
+        "major": "Environmental Studies",
+        "category": "stem",
+        "unemp": 2.582,
+        "undemp": 49.019,
+        "earlywage": 46700,
+        "midwage": 75000
+      },
+      {
+        "major": "Ethnic Studies",
+        "category": "socialsciences",
+        "unemp": 2.565,
+        "undemp": 47.737,
+        "earlywage": 45000,
+        "midwage": 83000
+      },
+      {
+        "major": "Family and Consumer Sciences",
+        "category": "socialsciences",
+        "unemp": 2.694,
+        "undemp": 39.83,
+        "earlywage": 42000,
+        "midwage": 62000
+      },
+      {
+        "major": "Finance",
+        "category": "buscomms",
+        "unemp": 3.704,
+        "undemp": 31.508,
+        "earlywage": 70000,
+        "midwage": 110000
+      },
+      {
+        "major": "Fine Arts",
+        "category": "artshumanities",
+        "unemp": 7.012,
+        "undemp": 53.391,
+        "earlywage": 42500,
+        "midwage": 70000
+      },
+      {
+        "major": "Foreign Language",
+        "category": "artshumanities",
+        "unemp": 4.04,
+        "undemp": 51.12,
+        "earlywage": 40000,
+        "midwage": 70000
+      },
+      {
+        "major": "General Business",
+        "category": "buscomms",
+        "unemp": 3.733,
+        "undemp": 52.783,
+        "earlywage": 60000,
+        "midwage": 90000
+      },
+      {
+        "major": "General Education",
+        "category": "education",
+        "unemp": 3.31,
+        "undemp": 22.842,
+        "earlywage": 42000,
+        "midwage": 55000
+      },
+      {
+        "major": "General Engineering",
+        "category": "stem",
+        "unemp": 2.409,
+        "undemp": 28.2,
+        "earlywage": 70000,
+        "midwage": 100000
+      },
+      {
+        "major": "General Social Sciences",
+        "category": "socialsciences",
+        "unemp": 3.329,
+        "undemp": 54.076,
+        "earlywage": 41000,
+        "midwage": 75000
+      },
+      {
+        "major": "Geography",
+        "category": "socialsciences",
+        "unemp": 3.323,
+        "undemp": 38.656,
+        "earlywage": 48600,
+        "midwage": 78000
+      },
+      {
+        "major": "Health Services",
+        "category": "healthmedicine",
+        "unemp": 2.241,
+        "undemp": 42.745,
+        "earlywage": 46000,
+        "midwage": 65000
+      },
+      {
+        "major": "History",
+        "category": "artshumanities",
+        "unemp": 4.618,
+        "undemp": 51.243,
+        "earlywage": 45000,
+        "midwage": 77000
+      },
+      {
+        "major": "Industrial Engineering",
+        "category": "stem",
+        "unemp": 4.641,
+        "undemp": 16.844,
+        "earlywage": 76000,
+        "midwage": 108000
+      },
+      {
+        "major": "Information Systems & Management",
+        "category": "buscomms",
+        "unemp": 5.604,
+        "undemp": 28.454,
+        "earlywage": 65000,
+        "midwage": 100000
+      },
+      {
+        "major": "Interdisciplinary Studies",
+        "category": "other",
+        "unemp": 3.003,
+        "undemp": 48.373,
+        "earlywage": 50000,
+        "midwage": 72000
+      },
+      {
+        "major": "International Affairs",
+        "category": "socialsciences",
+        "unemp": 4.928,
+        "undemp": 38.479,
+        "earlywage": 60000,
+        "midwage": 100000
+      },
+      {
+        "major": "Journalism",
+        "category": "buscomms",
+        "unemp": 4.356,
+        "undemp": 35.664,
+        "earlywage": 50000,
+        "midwage": 85000
+      },
+      {
+        "major": "Leisure and Hospitality",
+        "category": "buscomms",
+        "unemp": 3.722,
+        "undemp": 54.525,
+        "earlywage": 44000,
+        "midwage": 70000
+      },
+      {
+        "major": "Liberal Arts",
+        "category": "artshumanities",
+        "unemp": 5.253,
+        "undemp": 56.49,
+        "earlywage": 45000,
+        "midwage": 70000
+      },
+      {
+        "major": "Marketing",
+        "category": "buscomms",
+        "unemp": 3.739,
+        "undemp": 44.789,
+        "earlywage": 57000,
+        "midwage": 90000
+      },
+      {
+        "major": "Mass Media",
+        "category": "buscomms",
+        "unemp": 3.303,
+        "undemp": 47.276,
+        "earlywage": 49000,
+        "midwage": 80000
+      },
+      {
+        "major": "Mathematics",
+        "category": "stem",
+        "unemp": 3.748,
+        "undemp": 24.268,
+        "earlywage": 65000,
+        "midwage": 100000
+      },
+      {
+        "major": "Mechanical Engineering",
+        "category": "stem",
+        "unemp": 1.529,
+        "undemp": 19.431,
+        "earlywage": 75000,
+        "midwage": 115000
+      },
+      {
+        "major": "Medical Technicians",
+        "category": "healthmedicine",
+        "unemp": 2.823,
+        "undemp": 57.89,
+        "earlywage": 55000,
+        "midwage": 76000
+      },
+      {
+        "major": "Miscellaneous Biological Science",
+        "category": "stem",
+        "unemp": 3.069,
+        "undemp": 49.039,
+        "earlywage": 42000,
+        "midwage": 75000
+      },
+      {
+        "major": "Miscellaneous Education",
+        "category": "education",
+        "unemp": 2.48,
+        "undemp": 15.993,
+        "earlywage": 46000,
+        "midwage": 60000
+      },
+      {
+        "major": "Miscellaneous Engineering",
+        "category": "stem",
+        "unemp": 3.375,
+        "undemp": 28.096,
+        "earlywage": 70000,
+        "midwage": 108000
+      },
+      {
+        "major": "Miscellaneous Physical Sciences",
+        "category": "stem",
+        "unemp": 2.829,
+        "undemp": 39.664,
+        "earlywage": 58000,
+        "midwage": 99000
+      },
+      {
+        "major": "Miscellaneous Technologies",
+        "category": "stem",
+        "unemp": 4.983,
+        "undemp": 55.604,
+        "earlywage": 60000,
+        "midwage": 92000
+      },
+      {
+        "major": "Nursing",
+        "category": "healthmedicine",
+        "unemp": 1.422,
+        "undemp": 9.672,
+        "earlywage": 65000,
+        "midwage": 84000
+      },
+      {
+        "major": "Nutrition Sciences",
+        "category": "healthmedicine",
+        "unemp": 0.441,
+        "undemp": 46.801,
+        "earlywage": 54000,
+        "midwage": 75000
+      },
+      {
+        "major": "Overall",
+        "category": "other",
+        "unemp": 3.64,
+        "undemp": 38.335,
+        "earlywage": 55000,
+        "midwage": 83000
+      },
+      {
+        "major": "Performing Arts",
+        "category": "artshumanities",
+        "unemp": 2.718,
+        "undemp": 62.287,
+        "earlywage": 41900,
+        "midwage": 70000
+      },
+      {
+        "major": "Pharmacy",
+        "category": "healthmedicine",
+        "unemp": 3.183,
+        "undemp": 16.47,
+        "earlywage": 55000,
+        "midwage": 76000
+      },
+      {
+        "major": "Philosophy",
+        "category": "artshumanities",
+        "unemp": 3.18,
+        "undemp": 41.156,
+        "earlywage": 48000,
+        "midwage": 72000
+      },
+      {
+        "major": "Physics",
+        "category": "stem",
+        "unemp": 7.769,
+        "undemp": 34.981,
+        "earlywage": 70000,
+        "midwage": 100000
+      },
+      {
+        "major": "Political Science",
+        "category": "socialsciences",
+        "unemp": 4.732,
+        "undemp": 50.596,
+        "earlywage": 54000,
+        "midwage": 90000
+      },
+      {
+        "major": "Psychology",
+        "category": "socialsciences",
+        "unemp": 3.603,
+        "undemp": 45.406,
+        "earlywage": 45000,
+        "midwage": 70000
+      },
+      {
+        "major": "Public Policy and Law",
+        "category": "other",
+        "unemp": 5.513,
+        "undemp": 53.857,
+        "earlywage": 50000,
+        "midwage": 75000
+      },
+      {
+        "major": "Secondary Education",
+        "category": "education",
+        "unemp": 2.882,
+        "undemp": 23.01,
+        "earlywage": 45000,
+        "midwage": 58000
+      },
+      {
+        "major": "Social Services",
+        "category": "other",
+        "unemp": 1.73,
+        "undemp": 31.767,
+        "earlywage": 42000,
+        "midwage": 54000
+      },
+      {
+        "major": "Sociology",
+        "category": "socialsciences",
+        "unemp": 6.729,
+        "undemp": 54.446,
+        "earlywage": 45000,
+        "midwage": 70000
+      },
+      {
+        "major": "Special Education",
+        "category": "education",
+        "unemp": 0.951,
+        "undemp": 18.882,
+        "earlywage": 45000,
+        "midwage": 55000
+      },
+      {
+        "major": "Theology and Religion",
+        "category": "artshumanities",
+        "unemp": 3.072,
+        "undemp": 42.902,
+        "earlywage": 42000,
+        "midwage": 60000
+      },
+      {
+        "major": "Treatment Therapy",
+        "category": "healthmedicine",
+        "unemp": 3.07,
+        "undemp": 37.694,
+        "earlywage": 46900,
+        "midwage": 80000
+      }
+    ];
+    document.getElementById("form4").onchange = function () {
+      document.getElementById("answer").innerHTML = "";
+
+      let answer4 = document.getElementById("majordropdown").value;
+
+
+      for (let i = 0; i < majorsearch.length; i++) {
+
+
+        if (answer4 == majorsearch[i].category) {
+
+          document.getElementById("answer").innerHTML += "<tr>" +
+            "<td>" + majorsearch[i].major + "</td>" +
+            "<td>" + majorsearch[i].unemp.toFixed(2) + "%</td>" +
+            "<td>" + majorsearch[i].undemp.toFixed(2) + "%</td>" +
+            "<td>$" + majorsearch[i].earlywage.toLocaleString() + "</td>" +
+            "<td>$" + majorsearch[i].midwage.toLocaleString() + "</td>" +
+            "</tr>";
+
+        }
+      }
+
+
+      return false;
+
+    }//end stupid dataset
+
+
+
+    // function makes the chart responsive
+    window.onresize = function () {
+      drawChart1();
+      drawChart2();
+      drawChart3();
+    }
+
+  </script>
+
+</body>
+
+</html>
